@@ -65,8 +65,9 @@ nnoremap <leader>gv  :Gitv              <Return>
 
 "}}}
 
-nnoremap <leader>bs :buffers<Return>
-nnoremap <leader>bn :bnext  <Return>
+nnoremap <leader>bs :buffers  <Return>
+nnoremap <leader>bn :bnext    <Return>
+nnoremap <leader>bp :bprevious<Return>
 
 " Pour sygnify                                                              "{{{
 nnoremap <leader>sh :SignifyToggleHighlight<Return>
