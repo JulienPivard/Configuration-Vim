@@ -1,4 +1,4 @@
-" Dernière modification : Mardi 25 octobre[10] 2022
+" Dernière modification : Jeudi 26 mars[03] 2026
 
 " Mappage des touches utiles
 " Pour inverser une option booléenne utiliser set option!
@@ -66,7 +66,7 @@ nnoremap <leader>gv  :Gitv              <Return>
 "}}}
 
 nnoremap <leader>bs :buffers<Return>
-nnoremap <leader>bb :bnext  <Return>
+nnoremap <leader>bn :bnext  <Return>
 
 " Pour sygnify                                                              "{{{
 nnoremap <leader>sh :SignifyToggleHighlight<Return>
