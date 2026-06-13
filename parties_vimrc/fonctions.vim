@@ -1,4 +1,4 @@
-" Dernière modification : Samedi 01 novembre[11] 2025
+" Dernière modification : Samedi 13 juin[06] 2026
 
 " Définie l'affichage de la ligne de repli.
 function! MonFoldText()                                                     "{{{
@@ -176,9 +176,20 @@ function! ExistBuildAda()                                                   "{{{
 
     if filereadable( glob( './[Mm]akefile' ) )
 
+        if bufname ("%") =~# "tests_unitaire_src/*"
+
+            setlocal makeprg=make\ tests_unitaire
+            noremap  <buffer> <F10>         :!make run_tests_unitaire<Return>
+            noremap! <buffer> <F10>   <Esc> :!make run_tests_unitaire<Return>
+
+        else
+
         setlocal makeprg=make
         noremap  <buffer> <F10>         :!make run<Return>
         noremap! <buffer> <F10>   <Esc> :!make run<Return>
+
+        endif
+
         noremap  <buffer> <S-F9>        :!make clean<Return>
         noremap! <buffer> <S-F9>  <Esc> :!make clean<Return>
 
