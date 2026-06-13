@@ -184,9 +184,9 @@ function! ExistBuildAda()                                                   "{{{
 
         else
 
-        setlocal makeprg=make
-        noremap  <buffer> <F10>         :!make run<Return>
-        noremap! <buffer> <F10>   <Esc> :!make run<Return>
+            setlocal makeprg=make
+            noremap  <buffer> <F10>         :!make run<Return>
+            noremap! <buffer> <F10>   <Esc> :!make run<Return>
 
         endif
 
