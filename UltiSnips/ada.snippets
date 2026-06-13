@@ -34,6 +34,25 @@ private
 end $1;
 endsnippet
 
+snippet pace "package"
+--  @summary
+--  Une petite explication
+--  @description
+--  Une description plus longue
+--  @group Un nom de groupe
+package ${1:`!p snip.rv = ada_case(snip.basename)`}
+	with
+		Pure           => False,
+		Preelaborate   => False,
+		Elaborate_Body => True,
+		Spark_Mode     => Off
+is
+	$0
+private
+
+end $1;
+endsnippet
+
 snippet pacb "package body"
 package body ${1:`!p snip.rv = ada_case(snip.basename)`}
 	with Spark_Mode => Off
@@ -44,6 +63,8 @@ is
 	--                             Partie Privée                             --
 	---------------------------------------------------------------------------
 
+begin
+	null;
 end $1;
 endsnippet
 
@@ -242,6 +263,14 @@ endsnippet
 
 snippet warn_on "pragma Warnings On"
 pragma Warnings (GNAT, On);$0
+endsnippet
+
+snippet ass "Assertion AUNIT test unitaire"
+AUnit.Assertions.Assert
+	(
+		Condition => ${1:False},
+		Message	  => "${2:Pas Fait}"
+	);$0
 endsnippet
 
 # vim:ft=snippets:
