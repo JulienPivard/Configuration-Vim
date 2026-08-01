@@ -345,14 +345,14 @@ syntax match adaDocTags
             \ contained
 
 syntax region adaDocTagAvecNom
-            \ start="@\zs\(param\|value\|group\)\>"
+            \ start="@\zs\(param\|field\|group\)\>"
             \ end="$"
             \ containedin=adaComment
             \ contains=adaDocTagSuiviDunNom,adaDocParamNom
             \ nextgroup=adaDocParamNom
             \ contained
 
-syntax keyword adaDocTagSuiviDunNom param value group
+syntax keyword adaDocTagSuiviDunNom param field group
             \ containedin=adaDocTagAvecNom
             \ nextgroup=adaDocParamNom
             \ contained
