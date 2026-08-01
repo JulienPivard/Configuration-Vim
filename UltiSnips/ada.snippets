@@ -16,11 +16,7 @@ def ada_case(word):
 endglobal
 
 snippet pac "package"
---  @summary
---  Une petite explication
---  @description
---  Une description plus longue
---  @group Un nom de groupe
+--  Une description du rôle du package.
 package ${1:`!p snip.rv = ada_case(snip.basename)`}
 	with
 		Pure           => True,
@@ -35,11 +31,7 @@ end $1;
 endsnippet
 
 snippet pace "package"
---  @summary
---  Une petite explication
---  @description
---  Une description plus longue
---  @group Un nom de groupe
+--  Une description du rôle du package.
 package ${1:`!p snip.rv = ada_case(snip.basename)`}
 	with
 		Pure           => False,
