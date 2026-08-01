@@ -45,11 +45,104 @@ private
 end $1;
 endsnippet
 
+snippet pact "package Tests Unitaires"
+with AUnit;
+with AUnit.Test_Fixtures;
+
+--  Une description du rôle du package.
+package ${1:`!p snip.rv = ada_case(snip.basename)`}
+	with
+		Pure           => False,
+		Preelaborate   => False,
+		Elaborate_Body => True,
+		Spark_Mode     => Off
+is
+	type Test_Fixt_T is new AUnit.Test_Fixtures.Test_Fixture with private;
+
+	overriding
+	procedure Set_Up
+		(T : in out Test_Fixt_T);
+
+	overriding
+	procedure Tear_Down
+		(T : in out Test_Fixt_T);
+
+	------------------------------------
+
+	procedure $0
+		(T : in out Test_Fixt_T);
+
+private
+
+	type Test_Fixt_T is new AUnit.Test_Fixtures.Test_Fixture with
+		record
+			null;
+		end record;
+
+end $1;
+endsnippet
+
 snippet pacb "package body"
 package body ${1:`!p snip.rv = ada_case(snip.basename)`}
 	with Spark_Mode => Off
 is
 	$0
+
+	---------------------------------------------------------------------------
+	--                             Partie Privée                             --
+	---------------------------------------------------------------------------
+
+begin
+	null;
+end $1;
+endsnippet
+
+snippet pacbt "package body Tests Unitaire"
+with AUnit.Assertions;
+
+package body ${1:`!p snip.rv = ada_case(snip.basename)`}
+	with Spark_Mode => Off
+is
+
+	---------------------------------------------------------------------------
+	overriding
+	procedure Set_Up
+		(T : in out Test_Fixt_T)
+	is
+		pragma Unreferenced (T);
+	begin
+		null;
+	end Set_Up;
+	---------------------------------------------------------------------------
+
+	---------------------------------------------------------------------------
+	overriding
+	procedure Tear_Down
+		(T : in out Test_Fixt_T)
+	is
+		pragma Unreferenced (T);
+	begin
+		null;
+	end Tear_Down;
+	---------------------------------------------------------------------------
+
+	---------------------------------------------------------------------------
+	--                              scénarios                                --
+	---------------------------------------------------------------------------
+
+	---------------------------------------------------------------------------
+	procedure $2
+		(T : in out Test_Fixt_T)
+	is
+		pragma Unreferenced (T);
+	begin
+		AUnit.Assertions.Assert
+			(
+				Condition => ${3:False},
+				Message   => "${4:Pas Fait}"
+			);$0
+	end $2;
+	---------------------------------------------------------------------------
 
 	---------------------------------------------------------------------------
 	--                             Partie Privée                             --
