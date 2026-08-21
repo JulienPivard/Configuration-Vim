@@ -125,7 +125,7 @@ syntax keyword  adaSpecial	    <>
 
 " Section: Caractères spéciaux {{{1
 "
-syntax match	adaSpecial	 "[:;(),]"
+syntax match	adaSpecial	 "[:;()\[\],]"
 syntax match	adaSpecial	 "\v\.((\.)@!)"
 
 "}}}1
