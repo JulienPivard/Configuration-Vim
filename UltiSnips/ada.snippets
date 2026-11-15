@@ -83,6 +83,28 @@ private
 end $1;
 endsnippet
 
+snippet pacts "Package Suite de Tests Unitaires"
+with AUnit.Test_Suites;
+
+--  La suite de scénarios de tests unitaires à exécuter.
+package ${1:`!p snip.rv = ada_case(snip.basename)`}
+	with
+		Pure           => False,
+		Preelaborate   => False,
+		Elaborate_Body => True,
+		Spark_Mode     => Off
+is
+
+	function Fonc_Suite
+		return AUnit.Test_Suites.Access_Test_Suite;
+	--  Construit le scénario de suites de tests à exécuter.
+	--  @return La suite de tests à exécuter.$0
+
+private
+
+end $1;
+endsnippet
+
 snippet pacb "Package Body"
 package body ${1:`!p snip.rv = ada_case(snip.basename)`}
 	with Spark_Mode => Off
@@ -143,6 +165,51 @@ is
 				Message   => "${4:Pas Fait}"
 			);$0
 	end Test_$2;
+	---------------------------------------------------------------------------
+
+	---------------------------------------------------------------------------
+	--                             Partie Privée                             --
+	---------------------------------------------------------------------------
+
+begin
+	null;
+end $1;
+endsnippet
+
+snippet pacbts "Package Body Suite de Tests Unitaire"
+with AUnit.Test_Caller;
+
+with $2.Test_P;
+
+package body ${1:`!p snip.rv = ada_case(snip.basename)`}
+	with Spark_Mode => Off
+is
+
+	package Tests_R renames $2.Test_P;
+
+	package Caller_P is new AUnit.Test_Caller
+		(Test_Fixture => Tests_R.Test_Fixt_T);
+
+	---------------------------------------------------------------------------
+	function Fonc_Suite
+		return AUnit.Test_Suites.Access_Test_Suite
+	is
+		Ptr_Test_Suite : constant AUnit.Test_Suites.Access_Test_Suite :=
+			AUnit.Test_Suites.New_Suite;
+
+		Nom_Test : constant String := "(Test $3) ";
+	begin
+		Ptr_Test_Suite.all.Add_Test
+			(
+				T => Caller_P.Create
+					(
+						Name => Nom_Test & "$4",
+						Test => Tests_R.Test_$5'Access
+					)
+			);$0
+
+		return Ptr_Test_Suite;
+	end Fonc_Suite;
 	---------------------------------------------------------------------------
 
 	---------------------------------------------------------------------------
