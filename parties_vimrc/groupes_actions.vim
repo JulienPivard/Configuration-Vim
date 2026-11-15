@@ -1,4 +1,4 @@
-" Dernière modification : Samedi 13 juin[06] 2026
+" Dernière modification : samedi 14 novembre[11] 2026
 
 " Pour éviter les colonnes de limite de 80 et 150 caractères dans les quickfix
 augroup fichierQuickfix                                                     "{{{
@@ -167,10 +167,10 @@ augroup END
 " Désactive l'historique d'annulation persistant pour les fichiers temporaires
 augroup gestionUndofie                                                      "{{{
     autocmd!
-    autocmd BufWritePre /tmp/* setlocal noundofile
-    autocmd BufWritePre /private/tmp/* setlocal noundofile
-    autocmd BufWritePre /private/var/folders/* setlocal noundofile
-    autocmd BufWritePre /private/var/tmp/* setlocal noundofile
+    autocmd BufWritePre /tmp/*                  setlocal noundofile
+    autocmd BufWritePre /private/tmp/*          setlocal noundofile
+    autocmd BufWritePre /private/var/folders/*  setlocal noundofile
+    autocmd BufWritePre /private/var/tmp/*      setlocal noundofile
 augroup END
 
 "}}}
