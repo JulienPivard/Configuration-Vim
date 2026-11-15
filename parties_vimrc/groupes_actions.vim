@@ -19,7 +19,7 @@ augroup codeSourceAda                                                       "{{{
     autocmd Filetype ada setlocal shiftwidth=3
     autocmd FileType ada setlocal includeexpr=Nom_Package_Vers_Nom_Fichier()
     autocmd FileType ada setlocal suffixesadd=.ads,.adb
-    autocmd FileType ada setlocal path=.,/usr/include/,src/**,tests_unitaire_src/**,submodules/*/src/**,
+    autocmd FileType ada setlocal path=.,/usr/include/,src/**,tests_unitaire_src/**,submodules/*/src/**,submodules/*/tests_unitaire_src/**,
     " \%-G\\s%#, ignorer lignes vide
     autocmd Filetype ada setlocal errorformat=
                 \%-G\\s%#,
