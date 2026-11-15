@@ -1,4 +1,4 @@
-" Dernière modification : Jeudi 26 mars[03] 2026
+" Dernière modification : lundi 28 septembre[09] 2026
 
 " Mappage des touches utiles
 " Pour inverser une option booléenne utiliser set option!
@@ -23,10 +23,10 @@ noremap  <F7>           :TagbarToggle   <Return>
 noremap! <F7>     <Esc> :TagbarToggle   <Return>
 noremap  <S-F7>         :nohlsearch     <Return>
 noremap! <S-F7>   <Esc> :nohlsearch     <Return>
-noremap  <F8>           :FufBuffer      <Return>
-noremap! <F8>     <Esc> :FufBuffer      <Return>
-noremap  <F9>           :FufBufferTagAll<Return>
-noremap! <F9>     <Esc> :FufBufferTagAll<Return>
+"noremap  <F8>           :FufBuffer      <Return>
+"noremap! <F8>     <Esc> :FufBuffer      <Return>
+"noremap  <F9>           :FufBufferTagAll<Return>
+"noremap! <F9>     <Esc> :FufBufferTagAll<Return>
 noremap  <S-F11>        :call DerniereModification()<Return>
 noremap! <S-F11>  <Esc> :call DerniereModification()<Return>
 noremap  <S-F12>        :vsp ~/.vim/vimrc<Return>

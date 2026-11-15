@@ -1,4 +1,4 @@
-" Dernière modification : Jeudi 13 avril[04] 2023
+" Dernière modification : lundi 28 septembre[09] 2026
 
 call plug#begin( '~/.vim/bundle/' )
 
@@ -25,7 +25,6 @@ Plug 'tpope/vim-fugitive'
 Plug 'tpope/vim-surround'
 Plug 'vim-airline/vim-airline'
 Plug 'vim-scripts/FSwitch', { 'for' : ['ada', 'cpp', 'hpp', 'c', 'h'] }
-Plug 'vim-scripts/FuzzyFinder'
 Plug 'vim-scripts/L9'
 Plug 'vim-scripts/SpellCheck'
 Plug 'vim-scripts/ingo-library'
