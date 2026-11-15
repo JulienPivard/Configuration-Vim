@@ -1,4 +1,4 @@
-" Dernière modification : Vendredi 21 août[08] 2026
+" Dernière modification : dimanche 06 septembre[09] 2026
 
 scriptencoding utf-8
 
@@ -45,7 +45,7 @@ let g:syntastic_python_checkers = ['python']    " Pour ne pas avoir le checker d
 let g:syntastic_tex_checkers = ['lacheck']      " Pour ne pas avoir le checker d'accent.
 " ada
 let g:syntastic_ada_check_header = 1
-let g:syntastic_ada_compiler_options = '-gnatif'
+let g:syntastic_ada_compiler_options = '-gnatif -gnatW8'
 let g:syntastic_ada_config_file = '.syntastic_ada_config'
 " cpp
 let g:syntastic_cpp_check_header = 1
