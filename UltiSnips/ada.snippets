@@ -15,7 +15,7 @@ def ada_case(word):
 
 endglobal
 
-snippet pac "package"
+snippet pac "Package Spec Pure"
 --  Une description du rôle du package.
 package ${1:`!p snip.rv = ada_case(snip.basename)`}
 	with
@@ -30,7 +30,7 @@ private
 end $1;
 endsnippet
 
-snippet pace "package"
+snippet pace "Package Spec Elaborate Body"
 --  Une description du rôle du package.
 package ${1:`!p snip.rv = ada_case(snip.basename)`}
 	with
@@ -45,11 +45,11 @@ private
 end $1;
 endsnippet
 
-snippet pact "package Tests Unitaires"
+snippet pact "Package Scénario de Tests Unitaires"
 with AUnit;
 with AUnit.Test_Fixtures;
 
---  Une description du rôle du package.
+--  Scénarios de tests unitaires
 package ${1:`!p snip.rv = ada_case(snip.basename)`}
 	with
 		Pure           => False,
@@ -83,7 +83,7 @@ private
 end $1;
 endsnippet
 
-snippet pacb "package body"
+snippet pacb "Package Body"
 package body ${1:`!p snip.rv = ada_case(snip.basename)`}
 	with Spark_Mode => Off
 is
@@ -98,7 +98,7 @@ begin
 end $1;
 endsnippet
 
-snippet pacbt "package body Tests Unitaire"
+snippet pacbt "Package Body Scénario de Tests Unitaire"
 with AUnit.Assertions;
 
 package body ${1:`!p snip.rv = ada_case(snip.basename)`}
