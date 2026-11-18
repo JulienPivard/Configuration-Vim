@@ -15,6 +15,10 @@ def ada_case(word):
 
 endglobal
 
+snippet nom_fichier
+${1:`!p snip.rv = ada_case(snip.basename)`} $0
+endsnippet
+
 snippet pac "Package Spec Pure"
 --  Une description du rôle du package.
 package ${1:`!p snip.rv = ada_case(snip.basename)`}
