@@ -17,8 +17,8 @@ Plug 'mbbill/undotree', { 'on' : 'UndotreeToggle' }
 Plug 'mhinz/vim-signify'
 Plug 'mhinz/vim-startify'
 Plug 'nathanaelkane/vim-indent-guides'
-Plug 'rdnetto/YCM-Generator', { 'branch' : 'stable' }
-Plug 'scrooloose/nerdtree', { 'on' :  'NERDTreeToggle'  }
+Plug 'rdnetto/YCM-Generator', { 'branch' : 'stable'         }
+Plug 'scrooloose/nerdtree',   { 'on'     : 'NERDTreeToggle' }
 Plug 'scrooloose/syntastic'
 Plug 'sjl/gundo.vim', { 'on' : 'GundoToggle' }
 Plug 'tpope/vim-fugitive'
